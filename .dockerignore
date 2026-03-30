@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.git
+.gitignore
+.env
+*.egg-info
+data/*.db
+.cursor
+tests
+pyproject.toml
+README.md

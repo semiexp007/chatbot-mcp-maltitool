@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      # Use host-facing URL so shortened links work from the browser.
+      # For local compose, this matches the published port.
+      SHORTENER_PUBLIC_BASE_URL: ${SHORTENER_PUBLIC_BASE_URL:-http://localhost:8000}
+      # Persist short-link DB inside mounted volume
+      URL_SHORTENER_DB_PATH: /app/data/url_shortener.db
+    volumes:
+      - shortener_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  shortener_data:

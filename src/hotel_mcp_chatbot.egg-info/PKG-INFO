@@ -1,0 +1,58 @@
+Metadata-Version: 2.4
+Name: hotel-mcp-chatbot
+Version: 0.1.0
+Summary: MCP-style hotel booking chatbot with OpenAI and Wikipedia
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn>=0.30.0
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: openai>=1.40.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: mcp>=1.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# MCP Calculator + Wikipedia + URL Shortener Chatbot
+
+Python chatbot that uses real MCP servers to:
+- calculate arithmetic expressions
+- retrieve information from Wikipedia
+- shorten long URLs using TinyURL API
+- answer users through an OpenAI tool-calling orchestrator
+
+## Architecture
+- **Web client**: static HTML/JS chat UI
+- **Host**: FastAPI API (`/chat`) and orchestration
+- **MCP servers**:
+  - calculator server (`calculate`)
+  - wikipedia server (`wiki_search`, `wiki_summary`)
+  - URL shortener server (`shorten_url`)
+
+## Setup
+1. Create virtual environment and install:
+   - `pip install -e .[dev]`
+2. Copy env:
+   - `copy .env.example .env` (Windows)
+3. Set key in `.env`:
+   - `OPENAI_API_KEY=...`
+   - `TINYURL_API_KEY=...`
+
+## Run
+- `uvicorn host.app:app --app-dir src --reload`
+- Open `http://127.0.0.1:8000`
+
+## Sample prompts
+- `Calculate (24*7)+10/2`
+- `What is 1250 / (5 + 5)?`
+- `Tell me about Montmartre from Wikipedia`
+- `Shorten this URL https://www.example.com/my-really-long-link-that-I-need-to-shorten/84378949 with alias myexamplelink, tags example,link, and domain tinyurl.com`
+
+## Test
+- `pytest`
+
+## Notes
+- MCP servers are launched via stdio by the host at startup.
+- Wikipedia calls use public APIs and may rate-limit under heavy use.
+- URL shortener tool expects TinyURL-compatible auth token in `TINYURL_API_KEY`.
